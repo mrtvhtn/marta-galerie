@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>GALERIE MARTA</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100%;background:#fff;color:#111;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.shell{min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:28px 5vw;background:#fff}
+.top{display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:15px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;cursor:pointer;color:#111}
+.lang{display:flex;gap:10px;font-size:11px;letter-spacing:.14em}
+.lbtn{background:none;border:none;padding:0;font:inherit;color:#bbb;cursor:pointer}.lbtn.act{color:#111;font-weight:600}
+.stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 0;text-align:center}
+.art-click{cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;max-width:560px;width:100%}
+.art-click img{max-width:100%;max-height:64vh;object-fit:contain;display:block;margin:0 auto}
+.caption{margin-top:26px;font-family:Georgia,"Times New Roman",serif;font-size:15px;color:#222;letter-spacing:.03em}
+.subcap{margin-top:5px;font-size:11.5px;color:#888;letter-spacing:.08em}
+.hint{margin-top:18px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#bbb}
+.form-box{max-width:420px;width:100%;margin:0 auto;text-align:left}
+.form-title{font-family:Georgia,serif;font-weight:400;font-size:26px;margin:0 0 28px;text-align:center;color:#111}
+input,textarea{width:100%;border:none;border-bottom:1px solid #d8d8d8;padding:12px 0;font-family:inherit;font-size:14px;color:#111;background:#fff;outline:none;margin-bottom:22px}
+input:focus,textarea:focus{border-bottom-color:#111}
+.btn{display:block;width:100%;border:1px solid #111;background:#fff;color:#111;padding:13px 20px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;margin-top:8px}
+.btn:hover{background:#111;color:#fff}
+.restart{display:inline-block;margin-top:28px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#999;cursor:pointer;border-bottom:1px solid #e0e0e0;padding-bottom:3px}
+.foot{display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:.2em;color:#ccc;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+var CFG = {
+  name: "GALERIE MARTA",
+  slides: [
+    { img: "rose.jpg", year: "2026", en: { title: "The Rose", medium: "" }, fr: { title: "La Rose", medium: "" } },
+    { img: "IMG_20261231_013829.jpg", year: "2026", en: { title: "Work I", medium: "Original artwork" }, fr: { title: "Œuvre I", medium: "Œuvre originale" } },
+    { img: "IMG_20261231_013959.jpg", year: "2026", en: { title: "Work II", medium: "Original artwork" }, fr: { title: "Œuvre II", medium: "Œuvre originale" } }
+  ],
+  ui: {
+    en: { nextHint: "Click to continue", formTitle: "Private Inquiry", namePh: "Your Name", emailPh: "Your Email", msgPh: "Your message...", sendBtn: "Send", sentOk: "Your message has been sent.", restart: "Return" },
+    fr: { nextHint: "Cliquer pour continuer", formTitle: "Demande d’information", namePh: "Votre nom", emailPh: "Votre e-mail", msgPh: "Votre message...", sendBtn: "Envoyer", sentOk: "Votre message a été envoyé.", restart: "Retour" }
+  }
+};
+var L="en",IDX=0,SENT=false;
+function E(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.textContent=h;return e;}
+function render(){
+  var app=document.getElementById("app"),u=CFG.ui[L],total=CFG.slides.length;
+  app.textContent="";
+  var sh=E("div","shell");
+  var top=E("div","top");
+  var br=E("div","brand",CFG.name);br.onclick=function(){IDX=0;SENT=false;render();};
+  top.appendChild(br);
+  var lg=E("div","lang");
+  ["en","fr"].forEach(function(cd){
+    var b=E("button","lbtn"+(L===cd?" act":""),cd.toUpperCase());
+    b.onclick=function(){L=cd;render();};lg.appendChild(b);
+  });
+  top.appendChild(lg);sh.appendChild(top);
+
+  var st=E("div","stage");
+  if(IDX<total){
+    var sl=CFG.slides[IDX];
+    var box=E("div","art-click");
+    var im=document.createElement("img");im.src=sl.img;im.alt=sl[L].title;
+    box.appendChild(im);
+    if(IDX>0){
+      box.appendChild(E("div","caption",sl[L].title+", "+sl.year));
+      if(sl[L].medium)box.appendChild(E("div","subcap",sl[L].medium));
+    }
+    box.appendChild(E("div","hint",u.nextHint));
+    box.onclick=function(){IDX++;render();};
+    st.appendChild(box);
+  }else{
+    var fb=E("div","form-box");
+    fb.appendChild(E("h1","form-title",u.formTitle));
+    if(SENT){
+      var ok=E("div","caption",u.sentOk);ok.style.textAlign="center";fb.appendChild(ok);
+    }else{
+      var fm=E("form");
+      var i1=document.createElement("input");i1.placeholder=u.namePh;i1.required=true;
+      var i2=document.createElement("input");i2.type="email";i2.placeholder=u.emailPh;i2.required=true;
+      var i3=document.createElement("textarea");i3.rows=4;i3.placeholder=u.msgPh;i3.required=true;
+      var sb=E("button","btn",u.sendBtn);sb.type="submit";
+      fm.onsubmit=function(e){e.preventDefault();SENT=true;render();};
+      fm.appendChild(i1);fm.appendChild(i2);fm.appendChild(i3);fm.appendChild(sb);
+      fb.appendChild(fm);
+    }
+    var wrapR=E("div");wrapR.style.textAlign="center";
+    var rs=E("span","restart",u.restart);rs.onclick=function(){IDX=0;SENT=false;render();};
+    wrapR.appendChild(rs);fb.appendChild(wrapR);
+    st.appendChild(fb);
+  }
+  sh.appendChild(st);
+
+  var ft=E("div","foot");
+  ft.appendChild(E("span","",IDX<total?(IDX+1)+" / "+total:""));
+  ft.appendChild(E("span","",CFG.name));
+  sh.appendChild(ft);
+  app.appendChild(sh);
+}
+render();
+</script>
+</body>
+</html>
