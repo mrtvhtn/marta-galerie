@@ -141,3 +141,57 @@ function render(){
       dw.appendChild(cp);
       dw.onclick = function(){ if(DIDX + 1 < total) enterDark(DIDX + 1); else { DIDX = total; render(); } };
       st.appendChild(dw);
+} else {
+var fb = E("div","form-box");
+fb.appendChild(E("h1","form-title",u.inquiry));
+if(SENT){ fb.appendChild(E("div","",u.sent,"text-align:center;font-family:Georgia,serif;margin-bottom:20px")); }
+else {
+var fm = E("form");
+var i1 = document.createElement("input"); i1.placeholder = u.name; i1.required = true;
+var i2 = document.createElement("input"); i2.type = "email"; i2.placeholder = u.email; i2.required = true;
+var i3 = document.createElement("textarea"); i3.rows = 4; i3.placeholder = u.msg; i3.required = true;
+var sb = E("button","btn",u.send); sb.type = "submit";
+fm.onsubmit = function(e){ e.preventDefault(); SENT = true; render(); };
+fm.appendChild(i1); fm.appendChild(i2); fm.appendChild(i3); fm.appendChild(sb); fb.appendChild(fm);
+}
+var bk = E("div","hint",u.back,"cursor:pointer;margin-top:26px");
+bk.onclick = function(){ MODE = "WHITE"; DIDX = 0; SENT = false; render(); };
+fb.appendChild(bk); st.appendChild(fb);
+}
+}
+sh.appendChild(st);
+var ft = E("div","foot");
+ft.appendChild(E("span","",MODE==="DARK" && DIDX<DATA.darkWorks.length ? (DIDX+1)+" / "+DATA.darkWorks.length : ""));
+ft.appendChild(E("span","",DATA.name));
+sh.appendChild(ft); app.appendChild(sh);
+if(STUDIO){
+var md = E("div","studio"), inn = E("div","st-inner"), hd = E("div","st-head");
+hd.appendChild(E("div","","КОНСТРУКТОР ГАЛЕРЕИ • ЗАЛ II (ЧЁРНЫЙ ЗАЛ)","letter-spacing:.15em;font-size:13px"));
+var cl = E("button","st-btn sec","✕ Закрыть"); cl.onclick = function(){ STUDIO = false; render(); };
+hd.appendChild(cl); inn.appendChild(hd);
+var bar = E("div","","","display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:20px");
+var lbl = E("label","file-lbl","+ Добавить квадратные картины с устройства");
+var fin = document.createElement("input"); fin.type = "file"; fin.accept = "image/*"; fin.multiple = true; fin.style.display = "none";
+fin.onchange = function(e){ handleFiles(e.target.files); };
+lbl.appendChild(fin); bar.appendChild(lbl);
+var exp = E("button","st-btn","⬇ Скачать готовый index.html"); exp.onclick = exportHtml; bar.appendChild(exp);
+inn.appendChild(bar);
+var gr = E("div","st-grid");
+DATA.darkWorks.forEach(function(item, idx){
+var cd = E("div","st-card");
+var im = document.createElement("img"); im.src = item.img; cd.appendChild(im);
+var tIn = document.createElement("input"); tIn.className = "st-in"; tIn.value = item.title; tIn.oninput = function(){ item.title = tIn.value; };
+var mIn = document.createElement("input"); mIn.className = "st-in"; mIn.value = item.medium; mIn.oninput = function(){ item.medium = mIn.value; };
+cd.appendChild(tIn); cd.appendChild(mIn);
+var row = E("div","","","display:flex;gap:6px");
+var up = E("button","st-btn sec","↑"); up.disabled = idx === 0;
+up.onclick = function(){ var tmp = DATA.darkWorks[idx-1]; DATA.darkWorks[idx-1] = item; DATA.darkWorks[idx] = tmp; render(); };
+var dl = E("button","st-btn sec","Удалить"); dl.style.flex = "1";
+dl.onclick = function(){ DATA.darkWorks.splice(idx, 1); render(); };
+row.appendChild(up); row.appendChild(dl); cd.appendChild(row); gr.appendChild(cd);
+});
+inn.appendChild(gr); md.appendChild(inn); app.appendChild(md);
+}
+}
+render();
+  
