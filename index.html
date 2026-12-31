@@ -5,101 +5,182 @@
 <title>GALERIE MARTA</title>
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;padding:0;min-height:100%;background:#fff;color:#111;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-.shell{min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:28px 5vw;background:#fff}
-.top{display:flex;justify-content:space-between;align-items:center}
-.brand{font-size:15px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;cursor:pointer;color:#111}
-.lang{display:flex;gap:10px;font-size:11px;letter-spacing:.14em}
-.lbtn{background:none;border:none;padding:0;font:inherit;color:#bbb;cursor:pointer}.lbtn.act{color:#111;font-weight:600}
-.stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 0;text-align:center}
-.art-click{cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;max-width:560px;width:100%}
-.art-click img{max-width:100%;max-height:64vh;object-fit:contain;display:block;margin:0 auto}
-.caption{margin-top:26px;font-family:Georgia,"Times New Roman",serif;font-size:15px;color:#222;letter-spacing:.03em}
-.subcap{margin-top:5px;font-size:11.5px;color:#888;letter-spacing:.08em}
-.hint{margin-top:18px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#bbb}
-.form-box{max-width:420px;width:100%;margin:0 auto;text-align:left}
-.form-title{font-family:Georgia,serif;font-weight:400;font-size:26px;margin:0 0 28px;text-align:center;color:#111}
-input,textarea{width:100%;border:none;border-bottom:1px solid #d8d8d8;padding:12px 0;font-family:inherit;font-size:14px;color:#111;background:#fff;outline:none;margin-bottom:22px}
-input:focus,textarea:focus{border-bottom-color:#111}
-.btn{display:block;width:100%;border:1px solid #111;background:#fff;color:#111;padding:13px 20px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;margin-top:8px}
-.btn:hover{background:#111;color:#fff}
-.restart{display:inline-block;margin-top:28px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#999;cursor:pointer;border-bottom:1px solid #e0e0e0;padding-bottom:3px}
-.foot{display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:.2em;color:#ccc;text-transform:uppercase}
+html,body{margin:0;padding:0;min-height:100%;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;transition:background .8s ease,color .8s ease}
+body.white{background:#fff;color:#111}
+body.black{background:#000;color:#f5f5f3}
+.shell{min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:26px 5vw;position:relative;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;z-index:10}
+.brand{font-size:15px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;cursor:pointer}
+.nav-r{display:flex;gap:14px;align-items:center;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase}
+.tbtn{background:none;border:none;padding:0;font:inherit;color:inherit;opacity:.45;cursor:pointer}.tbtn.act,.tbtn:hover{opacity:1}
+.stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 0;text-align:center;position:relative}
+.rose-box{cursor:pointer;max-width:460px;width:100%;transition:opacity .6s ease}
+.rose-box img{max-width:100%;max-height:62vh;object-fit:contain;display:block;margin:0 auto}
+.hint{margin-top:22px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;opacity:.45}
+
+/* ЧЕРНЫЙ ЗАЛ: ЛУЧ СВЕТА И ПОЯВЛЕНИЕ ИЗ ТЕМНОТЫ */
+.beam{position:fixed;top:-15%;left:50%;transform:translateX(-50%);width:76vw;max-width:680px;height:125vh;background:radial-gradient(ellipse at 50% 18%,rgba(255,244,214,.22) 0%,rgba(255,236,190,.07) 38%,rgba(0,0,0,0) 72%);pointer-events:none;opacity:0;transition:opacity 1.4s ease;z-index:1}
+.beam.lit{opacity:1}
+.dark-art-wrap{position:relative;z-index:5;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;max-width:520px}
+.sq-frame{width:min(76vw,440px);height:min(76vw,440px);display:flex;align-items:center;justify-content:center;position:relative;opacity:0;transform:scale(.82);filter:brightness(.15);transition:opacity 2.2s cubic-bezier(.16,1,.3,1),transform 2.4s cubic-bezier(.16,1,.3,1),filter 2.2s ease}
+.sq-frame.emerge{opacity:1;transform:scale(1);filter:brightness(1)}
+.sq-frame img{width:100%;height:100%;object-fit:cover;display:block;box-shadow:0 24px 70px rgba(0,0,0,.95)}
+.dark-cap{margin-top:26px;font-family:Georgia,"Times New Roman",serif;font-size:15px;color:#e8e4da;letter-spacing:.04em;opacity:0;transition:opacity 1.6s ease .7s}
+.dark-cap.show{opacity:1}
+.dark-sub{margin-top:5px;font-size:11px;color:#888;letter-spacing:.12em}
+
+/* ФОРМА СВЯЗИ */
+.form-box{max-width:420px;width:100%;margin:0 auto;text-align:left;position:relative;z-index:5}
+.form-title{font-family:Georgia,serif;font-weight:400;font-size:26px;margin:0 0 28px;text-align:center}
+input,textarea{width:100%;border:none;border-bottom:1px solid rgba(150,150,150,.35);padding:12px 0;font-family:inherit;font-size:14px;color:inherit;background:transparent;outline:none;margin-bottom:22px}
+input:focus,textarea:focus{border-bottom-color:currentColor}
+.btn{display:block;width:100%;border:1px solid currentColor;background:transparent;color:inherit;padding:13px 20px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;margin-top:8px}
+.btn:hover{background:#fff;color:#000}
+.foot{display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:.2em;opacity:.35;text-transform:uppercase;z-index:10}
+
+/* КОНСТРУКТОР ГАЛЕРЕИ */
+.studio{position:fixed;inset:0;background:#111;color:#f2f2f2;z-index:100;overflow-y:auto;padding:28px 5vw 60px}
+.st-inner{max-width:760px;margin:0 auto}
+.st-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #2b2b2b;padding-bottom:16px;margin-bottom:24px}
+.st-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px;margin:20px 0}
+.st-card{background:#1a1a1a;border:1px solid #2e2e2e;padding:12px;border-radius:8px;display:flex;flex-direction:column;gap:8px}
+.st-card img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#000;border-radius:4px}
+.st-in{background:#111;border:1px solid #333;color:#fff;padding:7px 9px;font-size:12.5px;margin:0;border-radius:4px}
+.st-btn{background:#fff;color:#111;border:none;padding:12px 20px;font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;border-radius:4px;font-weight:600}
+.st-btn.sec{background:#242424;color:#ddd;border:1px solid #3a3a3a;padding:7px 10px;font-size:10.5px}
+.file-lbl{display:inline-block;background:#e2bd6b;color:#111;padding:13px 22px;font-size:12px;letter-spacing:.15em;text-transform:uppercase;font-weight:700;border-radius:4px;cursor:pointer}
 </style>
 </head>
-<body>
+<body class="white">
 <div id="app"></div>
-<script>
-var CFG = {
-  name: "GALERIE MARTA",
-  slides: [
-    { img: "rose.jpg", year: "2026", en: { title: "The Rose", medium: "" }, fr: { title: "La Rose", medium: "" } },
-    { img: "IMG_20261231_013829.jpg", year: "2026", en: { title: "Work I", medium: "Original artwork" }, fr: { title: "Œuvre I", medium: "Œuvre originale" } },
-    { img: "IMG_20261231_013959.jpg", year: "2026", en: { title: "Work II", medium: "Original artwork" }, fr: { title: "Œuvre II", medium: "Œuvre originale" } }
-  ],
-  ui: {
-    en: { nextHint: "Click to continue", formTitle: "Private Inquiry", namePh: "Your Name", emailPh: "Your Email", msgPh: "Your message...", sendBtn: "Send", sentOk: "Your message has been sent.", restart: "Return" },
-    fr: { nextHint: "Cliquer pour continuer", formTitle: "Demande d’information", namePh: "Votre nom", emailPh: "Votre e-mail", msgPh: "Votre message...", sendBtn: "Envoyer", sentOk: "Votre message a été envoyé.", restart: "Retour" }
-  }
-};
-var L="en",IDX=0,SENT=false;
-function E(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.textContent=h;return e;}
-function render(){
-  var app=document.getElementById("app"),u=CFG.ui[L],total=CFG.slides.length;
-  app.textContent="";
-  var sh=E("div","shell");
-  var top=E("div","top");
-  var br=E("div","brand",CFG.name);br.onclick=function(){IDX=0;SENT=false;render();};
-  top.appendChild(br);
-  var lg=E("div","lang");
-  ["en","fr"].forEach(function(cd){
-    var b=E("button","lbtn"+(L===cd?" act":""),cd.toUpperCase());
-    b.onclick=function(){L=cd;render();};lg.appendChild(b);
-  });
-  top.appendChild(lg);sh.appendChild(top);
-
-  var st=E("div","stage");
-  if(IDX<total){
-    var sl=CFG.slides[IDX];
-    var box=E("div","art-click");
-    var im=document.createElement("img");im.src=sl.img;im.alt=sl[L].title;
-    box.appendChild(im);
-    if(IDX>0){
-      box.appendChild(E("div","caption",sl[L].title+", "+sl.year));
-      if(sl[L].medium)box.appendChild(E("div","subcap",sl[L].medium));
-    }
-    box.appendChild(E("div","hint",u.nextHint));
-    box.onclick=function(){IDX++;render();};
-    st.appendChild(box);
-  }else{
-    var fb=E("div","form-box");
-    fb.appendChild(E("h1","form-title",u.formTitle));
-    if(SENT){
-      var ok=E("div","caption",u.sentOk);ok.style.textAlign="center";fb.appendChild(ok);
-    }else{
-      var fm=E("form");
-      var i1=document.createElement("input");i1.placeholder=u.namePh;i1.required=true;
-      var i2=document.createElement("input");i2.type="email";i2.placeholder=u.emailPh;i2.required=true;
-      var i3=document.createElement("textarea");i3.rows=4;i3.placeholder=u.msgPh;i3.required=true;
-      var sb=E("button","btn",u.sendBtn);sb.type="submit";
-      fm.onsubmit=function(e){e.preventDefault();SENT=true;render();};
-      fm.appendChild(i1);fm.appendChild(i2);fm.appendChild(i3);fm.appendChild(sb);
-      fb.appendChild(fm);
-    }
-    var wrapR=E("div");wrapR.style.textAlign="center";
-    var rs=E("span","restart",u.restart);rs.onclick=function(){IDX=0;SENT=false;render();};
-    wrapR.appendChild(rs);fb.appendChild(wrapR);
-    st.appendChild(fb);
-  }
-  sh.appendChild(st);
-
-  var ft=E("div","foot");
-  ft.appendChild(E("span","",IDX<total?(IDX+1)+" / "+total:""));
-  ft.appendChild(E("span","",CFG.name));
-  sh.appendChild(ft);
-  app.appendChild(sh);
+<script id="gallery-store" type="application/json">
+{
+  "name": "GALERIE MARTA",
+  "rose": "rose.jpg",
+  "darkWorks": [
+    { "img": "IMG_20261231_013829.jpg", "title": "Work I", "year": "2026", "medium": "Oil on canvas" },
+    { "img": "IMG_20261231_013959.jpg", "title": "Work II", "year": "2026", "medium": "Oil on canvas" }
+  ]
 }
-render();
 </script>
-</body>
-</html>
+<script>
+var DATA = JSON.parse(document.getElementById("gallery-store").textContent);
+var L = "en", MODE = "WHITE", DIDX = 0, SENT = false, STUDIO = false, LIT = false, EMERGE = false;
+var UI = {
+  en: { enterDark: "Enter the Dark Gallery", next: "Click to continue", inquiry: "Private Inquiry", name: "Your Name", email: "Your Email", msg: "Message...", send: "Send", sent: "Your message has been sent.", back: "Return to White Hall" },
+  fr: { enterDark: "Entrer dans la salle noire", next: "Cliquer pour continuer", inquiry: "Demande d’information", name: "Votre nom", email: "Votre e-mail", msg: "Votre message...", send: "Envoyer", sent: "Votre message a été envoyé.", back: "Retour à la salle blanche" }
+};
+
+function E(t,c,h,s){ var e = document.createElement(t); if(c) e.className = c; if(h !== undefined) e.textContent = h; if(s) e.style.cssText = s; return e; }
+
+function enterDark(idx){
+  MODE = "DARK"; DIDX = idx || 0; SENT = false; LIT = false; EMERGE = false;
+  render();
+  setTimeout(function(){
+    var b = document.getElementById("beam"); if(b) b.classList.add("lit");
+    LIT = true;
+  }, 150);
+  setTimeout(function(){
+    var f = document.getElementById("sqf"); if(f) f.classList.add("emerge");
+    var c = document.getElementById("dcap"); if(c) c.classList.add("show");
+    EMERGE = true;
+  }, 850);
+}
+
+function handleFiles(files){
+  Array.prototype.forEach.call(files, function(file){
+    var reader = new FileReader();
+    reader.onload = function(ev){
+      var img = new Image();
+      img.onload = function(){
+        var max = 1100, w = img.width, h = img.height;
+        if(w > max || h > max){
+          if(w > h){ h = Math.round(h * max / w); w = max; }
+          else { w = Math.round(w * max / h); h = max; }
+        }
+        var cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+        cv.getContext("2d").drawImage(img, 0, 0, w, h);
+        var dataUrl = cv.toDataURL("image/jpeg", 0.86);
+        DATA.darkWorks.push({
+          img: dataUrl,
+          title: file.name.replace(/\.[^.]+$/,""),
+          year: "2026",
+          medium: "Oil on canvas"
+        });
+        render();
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function exportHtml(){
+  document.getElementById("gallery-store").textContent = "\n" + JSON.stringify(DATA, null, 2) + "\n";
+  var full = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+  var blob = new Blob([full], { type: "text/html;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "index.html";
+  a.click();
+}
+
+function render(){
+  document.body.className = (MODE === "WHITE") ? "white" : "black";
+  var app = document.getElementById("app"), u = UI[L];
+  app.textContent = "";
+
+  var sh = E("div","shell");
+  if(MODE === "DARK"){
+    var bm = E("div","beam" + (LIT ? " lit" : "")); bm.id = "beam"; sh.appendChild(bm);
+  }
+
+  var top = E("div","top");
+  var br = E("div","brand",DATA.name);
+  br.onclick = function(){ MODE = "WHITE"; DIDX = 0; SENT = false; render(); };
+  top.appendChild(br);
+
+  var nr = E("div","nav-r");
+  var bW = E("button","tbtn" + (MODE==="WHITE"?" act":""),"I");
+  bW.onclick = function(){ MODE = "WHITE"; render(); };
+  var bD = E("button","tbtn" + (MODE==="DARK"?" act":""),"II");
+  bD.onclick = function(){ enterDark(0); };
+  nr.appendChild(bW); nr.appendChild(bD);
+
+  ["en","fr"].forEach(function(cd){
+    var lb = E("button","tbtn" + (L===cd?" act":""),cd.toUpperCase());
+    lb.onclick = function(){ L = cd; render(); };
+    nr.appendChild(lb);
+  });
+
+  var stBtn = E("button","tbtn","•","font-size:18px;padding-left:6px");
+  stBtn.title = "Studio Constructor";
+  stBtn.onclick = function(){ STUDIO = true; render(); };
+  nr.appendChild(stBtn);
+  top.appendChild(nr);
+  sh.appendChild(top);
+
+  var st = E("div","stage");
+  if(MODE === "WHITE"){
+    var rb = E("div","rose-box");
+    var im = document.createElement("img"); im.src = DATA.rose; im.alt = DATA.name;
+    rb.appendChild(im);
+    rb.appendChild(E("div","hint",u.enterDark));
+    rb.onclick = function(){ enterDark(0); };
+    st.appendChild(rb);
+  } else {
+    var total = DATA.darkWorks.length;
+    if(DIDX < total){
+      var w = DATA.darkWorks[DIDX];
+      var dw = E("div","dark-art-wrap");
+      var sq = E("div","sq-frame" + (EMERGE ? " emerge" : "")); sq.id = "sqf";
+      var im2 = document.createElement("img"); im2.src = w.img; im2.alt = w.title;
+      sq.appendChild(im2);
+      dw.appendChild(sq);
+
+      var cp = E("div","dark-cap" + (EMERGE ? " show" : "")); cp.id = "dcap";
+      cp.appendChild(E("div","",w.title + ", " + w.year));
+      cp.appendChild(E("div","dark-sub",w.medium));
+      cp.appendChild(E("div","hint",u.next));
+      dw.appendChild(cp);
+
